@@ -1,27 +1,52 @@
-# Calories-Based Food Delivery App Prototype
+# CalorEase
 
-![App Screenshot](demo2.png)
-![App Screenshot](demo4.png)
+A food-delivery prototype that puts **calories first**. Set a calorie budget, browse restaurants and meals with full nutrition info, and watch a progress bar fill up as you add items to your cart.
 
-
-## Overview
-This is a prototype for a calories-based food delivery application. The app helps users select meals based on their calorie preferences and dietary requirements.
+![Home page](docs/screenshots/home.jpg)
 
 ## Features
-- Browse meals based on calorie count
-- Filter by dietary preferences
-- Add meals to cart and calculate total calorie intake
-- Responsive UI for a seamless experience on all devices
 
-## Run Instructions
+- **Calorie budget:** set a target with the `–` / `+` controls. The progress bar fills as meals are added, so you can see how much of your budget is left.
+- **Restaurant and cuisine browsing:** recommended restaurants and cuisines, each showing its average calories.
+- **Meal cards with nutrition:** every item lists calories, carbs, fats, protein and price, grouped into sandwiches, wraps, salads and drinks.
+- **Live cart:** change quantities, and each line's calories and the running total update instantly.
+- **Checkout:** carries your cart over and lets you choose a delivery address on an interactive OpenStreetMap map, with reverse geocoding through Nominatim.
+- **Responsive layout** built with plain HTML, CSS and JavaScript, with no build step.
 
-Open the `index.html` file in a browser.
+![Menu and cart](docs/screenshots/cart.jpg)
 
-## Technologies Used
-- HTML, CSS, JavaScript
+## Design process
 
-## Contributing
-Feel free to fork this repository and submit pull requests with improvements!
+CalorEase began as a UX project. I ran usability tests on the prototype and used what I learned to refine the flow from browsing meals to reviewing the cart. That shaped decisions like keeping the cart visible next to the menu and keeping the calorie budget visible at the top of every page.
 
-## License
-This project is licensed under the MIT License.
+## Running it
+
+There's nothing to install. Clone the repo and open `index.html` in a browser:
+
+```sh
+git clone https://github.com/jot747/CalorEase.git
+cd CalorEase
+open index.html        # macOS  (Windows: start index.html)
+```
+
+You can also serve it locally, for example with `python3 -m http.server`, and visit http://localhost:8000.
+
+## Project structure
+
+```
+├── index.html          # Home – calorie budget, restaurants, cuisines
+├── restaurant.html     # Menu, nutrition cards, cart and calorie progress
+├── checkout.html       # Cart summary + delivery address map (Leaflet)
+├── assets/
+│   ├── fonts/          # JUST Sans
+│   └── images/
+│       ├── restaurants/
+│       └── menu/
+└── docs/screenshots/
+```
+
+## Tech
+
+HTML · CSS · JavaScript · Leaflet + OpenStreetMap · Font Awesome
+
+> This is a front-end prototype. Menu data is hard-coded and there's no real ordering or payment.

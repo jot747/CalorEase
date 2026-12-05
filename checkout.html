@@ -12,7 +12,7 @@
 
         @font-face {
             font-family: 'JustSans';
-            src: url('justsans.woff2') format('truetype');
+            src: url('assets/fonts/justsans.woff2') format('woff2');
         }
 
         .chout
@@ -197,10 +197,16 @@
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
     <script>
         let map, marker;
-        const cart = [
-            { name: "Subway Club", price: 6.99 },
-            { name: "Tuna Sub", price: 7.49 },
+        // Cart saved by restaurant.html; falls back to a sample cart if opened directly
+        const sampleCart = [
+            { name: "Subway Club", price: 6.99, quantity: 1 },
+            { name: "Tuna Sub", price: 7.49, quantity: 1 },
         ];
+        let cart = sampleCart;
+        try {
+            const saved = JSON.parse(localStorage.getItem('calorease-cart'));
+            if (Array.isArray(saved) && saved.length) cart = saved;
+        } catch (e) { /* use sample cart */ }
         const totalPriceElement = document.getElementById("total-price");
 
         // Initialize Leaflet map
@@ -253,20 +259,26 @@
             cart.forEach(item => {
                 const cartItemDiv = document.createElement('div');
                 cartItemDiv.classList.add('cart-item');
+                const quantity = item.quantity || 1;
+                const lineTotal = item.price * quantity;
                 cartItemDiv.innerHTML = `
-                    <span>${item.name}</span>
-                    <span>$${item.price.toFixed(2)}</span>
+                    <span>${quantity > 1 ? quantity + ' × ' : ''}${item.name}</span>
+                    <span>$${lineTotal.toFixed(2)}</span>
                 `;
                 cartItemsContainer.appendChild(cartItemDiv);
-                total += item.price;
+                total += lineTotal;
             });
 
             totalPriceElement.textContent = `$${total.toFixed(2)}`;
         }
 
         window.onload = function() {
-            initMap();
             updateCart();
+            try {
+                initMap();
+            } catch (e) {
+                console.error('Map could not be loaded:', e);
+            }
         };
 
         const backButton = document.querySelector('.back-btn');
