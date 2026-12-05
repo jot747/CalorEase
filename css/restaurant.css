@@ -1,0 +1,419 @@
+@font-face {
+    font-family: 'JustSans';
+    src: url('../assets/fonts/justsans.woff2') format('woff2');
+}
+
+a {
+    text-decoration: none; 
+    color: inherit;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body and overall layout */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top Bar */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1); 
+}
+
+/* Calories Section */
+.calories-section {
+    display: flex;
+    align-items: center;
+}
+
+.calories-button {
+    font-family: 'JustSans', Arial, sans-serif;
+    background-color: #ffffff;
+    border: none;
+    color: rgb(0, 0, 0);
+    border: 1px solid #ccc;
+    font-size: 20px;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.2);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: box-shadow 0.3s ease; 
+}
+
+.calories-button:hover {
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.4);
+}
+
+.calories-text {
+    font-family: 'JustSans', Arial, sans-serif;
+    box-shadow:  0 4px 10px rgba(0, 0, 0, 0.1);;
+    font-size: 20px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid #ccc;
+    width: 130px;
+    text-align: center;
+}
+
+/* Sub-menu styling */
+.sub-menu {
+    display: flex;
+    align-items: center;
+    margin-left: 30%;  
+    margin-top: 20px; 
+    gap: 20px;
+}
+
+.sub-menu-options {
+    font-family: "JustSans";
+    background-color: #fff;
+    padding: 10px 20px;
+    border-radius: 25px;  
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Hover effect */
+.sub-menu-options:hover {
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Active (selected) option style */
+.sub-menu-options.selected {
+    background-color: #2ecc71;
+    color: white;
+}
+
+
+/* Menu section */
+.menu {
+    margin-top: 2%; /* space for top bar */
+    padding: 0;
+    position: relative;
+    height: 100vh;
+}
+
+/* Make the cards stretch all the way across */
+.menu-cards {
+    display: flex;
+    overflow-x: auto;
+    gap: 1px;
+    justify-content: flex-start;
+    height: 100vh;
+    width: 80%; /* Take up 75% of the screen */
+    margin-left: 25%; 
+    padding-right: 0; /* Remove padding on the right side */
+}
+
+.back-button {
+    background-color: #e74c3c;
+    color: white;
+    padding: 10px 15px;
+    height: 100%;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 18px;
+    margin-right: 20px; /* Space between the back button and calories section */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.3s ease;
+}
+
+.back-button i {
+    font-size: 18px; /* Icon size */
+    margin-right: 5px; /* Space between icon and text */
+}
+
+.back-button:hover {
+    box-shadow: 0px 0px 10px #e74c3c;
+}
+
+.menu-card {
+    width: 250px;
+    height: 100vh;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex-shrink: 0; 
+}
+
+.menu-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.menu-card p {
+    font-size: 16px;
+    color: #777;
+}
+
+.search-bar {
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 2px solid #ccc;
+    width: 500px;
+    font-size: 16px;
+    display: none; /* Initially hidden */
+}
+
+/* Progress bar */
+.progress-bar {
+    width: 500px;
+    height: 50px;
+    border-radius: 25px;
+    background-color: #e0e0e0;
+    display: block; 
+}
+
+.progress-bar span {
+    display: block;
+    height: 100%;
+    background-color: #2ecc71;
+    width: 0%;
+    border-radius: 25px;
+    transition: width 1s ease;
+}
+
+/* Button styles */
+.sf-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-button, .search-button {
+    background-color: #2ecc71;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease; 
+    font-size: 20px;
+    margin-left: 10px; 
+}
+
+.filter-button i, .search-button i {
+    font-size: 20px;
+}
+
+.filter-button:hover, .search-button:hover {
+    box-shadow: 0px 0px 10px #2ecc71;
+}
+
+.account-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e74c3c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column; 
+    justify-content: space-between; 
+    border: 1px solid #ddd;
+    padding: 5px;
+    margin: 5px;
+    background-color: white;
+    max-width: 300px;
+    height: 75vh; 
+    box-sizing: border-box;
+}
+
+.menu-card:hover {
+
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1); 
+
+
+}
+
+.menu-card .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-card .card-title {
+    font-family: "JustSans";
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+.menu-card .card-img {
+    width: 100%;
+    height: auto;
+    margin: 10px 0;
+}
+
+.menu-card .info {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+}
+
+
+.price{
+
+    font-size: 1.5em;
+    font-style: bold;
+
+    color:black;
+}
+
+.menu-card .add-to-cart {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width:100%;
+    height: 12%;
+    margin-top: 20px;
+    box-sizing: border-box; 
+}
+
+.edit {
+
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.0em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width:100%;
+    height: 7%;
+    margin-top: 20px;
+}
+
+.menu-card .add-to-cart:hover {
+    background-color: #45a049;
+}
+
+/* Cart container styles */
+.cart {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    top: 100px;        
+    left: 20px;      
+    width: 40vh;     
+    height: 80vh;     
+    background-color: #f8f8f8; 
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    z-index: 1000;   
+    font-family: Arial, sans-serif;
+}
+
+/* Cart header */
+.cart h3 {
+    font-family: "JustSans";
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* Cart items list */
+#cart-items {
+    max-height: 70vh; /* Set a maximum height for the cart items */
+    overflow-y: auto; 
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.quan
+{
+    background-color: #65dd97;
+    border:none;
+    border-radius: 20px;
+    width:25px;
+    box-shadow: 0 0px 2px rgba(0, 0, 0, 0.3); 
+    font-style: bold;
+    height:25px;
+
+}
+
+.quan:hover
+{
+    cursor:pointer
+
+}
+
+/* Cart item style */
+#cart-items li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Total price section */
+#cart-total {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Checkout button style */
+#checkout-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: rgb(46, 204, 113);
+    color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px;
+    margin-top: auto; /* This pushes the button down */
+    transition: background-color 0.3s ease;
+}
+
+#checkout-btn:hover {
+    background-color: #27ae60;
+}
