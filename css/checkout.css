@@ -1,0 +1,146 @@
+@font-face {
+    font-family: 'JustSans';
+    src: url('../assets/fonts/justsans.woff2') format('woff2');
+}
+
+.chout
+{
+    font-family: 'JustSans', Arial, sans-serif;
+    font-size: 2em;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    width: 95%; /* Increased width */
+    max-width: 1600px; /* Increased max-width */
+    height: 90%; /* Increased height */
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Left side (map and delivery address) */
+.left-side {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border-right: 2px solid #ccc;
+    position: relative; /* Added relative positioning */
+    height: 92%;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.back-btn {
+    background-color: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    color: #007bff;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 97%;
+    padding: 10px;
+    margin-top: 5px;
+    border-width:10px;
+    border-radius: 20px;
+    border: 1px solid #0d540e;
+}
+
+#map {
+    height: 60vh; /* Increased map height */
+    width: 100%;
+    border-radius: 5px;
+}
+
+/* Right side (cart and items) */
+.right-side {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative; /* To position the Pay Now button at the bottom right */
+}
+
+.right-side h2 {
+    margin-top: 0;
+}
+
+.cart-item {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.total {
+    font-weight: bold;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.submit-btn {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background-color: #218838;
+}
+
+/* Pay Now Button - right side */
+.pay-now-btn {
+    background-color: #2ecc71;
+    border-radius: 25px;
+    color: white;
+    padding: 15px;
+    border: none;
+    text-align: center;
+    cursor: pointer;
+    font-size: 16px;
+    position: absolute; /* Positioned absolutely at the bottom right */
+    bottom: 20px;
+    right: 20px;
+    width: 80%;
+}
+
+.pay-now-btn:hover {
+    background-color: #218838;
+}

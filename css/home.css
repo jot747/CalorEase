@@ -1,0 +1,186 @@
+@font-face {
+    font-family: 'JustSans';
+    src: url('../assets/fonts/justsans.woff2') format('woff2');
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgb(244, 244, 249);
+    margin: 0;
+    padding: 0;
+}
+
+.logo {
+    text-align: center;
+    font-family: "JustSans";
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    font-style: bold;
+    font-size: 45px;
+    color: rgb(0, 0, 0);
+    padding-top: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    font-style: bold;
+    color: rgb(0, 0, 0);
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+}
+
+.calories-section {
+    display: flex;
+    align-items: center;
+}
+
+.calories-button {
+    font-family: 'JustSans', Arial, sans-serif;
+    background-color: rgb(255, 255, 255);
+    border: none;
+    color: rgb(0, 0, 0);
+    border: 1px solid rgb(204, 204, 204);
+    font-size: 20px;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.2);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: box-shadow 0.3s ease;
+}
+
+.calories-button:hover {
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.4);
+}
+
+.calories-text {
+    font-family: 'JustSans', Arial, sans-serif;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-size: 20px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid rgb(204, 204, 204);
+    width: 130px;
+    text-align: center;
+}
+
+.search-bar {
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 2px solid rgb(204, 204, 204);
+    width: 500px;
+    font-size: 16px;
+}
+
+.empty-space {
+    width: 8%;
+}
+
+.filter-button, .search-button, .go-button {
+    background-color: rgb(46, 204, 113);
+    color: rgb(255, 255, 255);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+    font-size: 20px;
+    margin-left: 0%;
+}
+
+.filter-button i, .search-button i {
+    font-size: 20px;
+}
+
+.filter-button:hover, .search-button:hover {
+    box-shadow: 0px 0px 10px rgb(46, 204, 113);
+}
+
+.account-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgb(231, 76, 60);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.scroll-container {
+    display: flex;
+    overflow-x: scroll;
+    margin: 20px 0;
+    gap: 1%;
+    padding: 10px;
+}
+
+.scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.section-title {
+    font-family: 'JustSans', Arial, sans-serif;
+    height: 20px;
+    font-size: 30px;
+    margin-left: 20px;
+    margin-bottom: 15px;
+    color: rgb(51, 51, 51);
+    margin-top: 20px;
+}
+
+.scroll-item {
+    background-color: rgb(255, 255, 255);
+    border-radius: 15px;
+    padding: 10px;
+    text-align: center;
+    width: 280px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.scroll-item:hover {
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: scale(1.05);
+}
+
+.scroll-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.scroll-item p {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.scroll-item .calories {
+    font-size: 14px;
+    color: rgb(136, 136, 136);
+    margin-top: 5px;
+}

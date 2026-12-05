@@ -34,11 +34,21 @@ You can also serve it locally, for example with `python3 -m http.server`, and vi
 ## Project structure
 
 ```
-├── index.html          # Home – calorie budget, restaurants, cuisines
-├── restaurant.html     # Menu, nutrition cards, cart and calorie progress
-├── checkout.html       # Cart summary + delivery address map (Leaflet)
+├── index.html              # Home – calorie budget, restaurants, cuisines
+├── pages/
+│   ├── restaurant.html     # Menu, nutrition cards, cart and calorie progress
+│   └── checkout.html       # Cart summary + delivery address map
+├── css/
+│   ├── home.css
+│   ├── restaurant.css
+│   └── checkout.css
+├── js/
+│   ├── home.js
+│   ├── menu-data.js        # Menu items and nutrition data
+│   ├── restaurant.js       # Cart, calorie progress bar, category tabs
+│   └── checkout.js         # Leaflet map, reverse geocoding, cart summary
 ├── assets/
-│   ├── fonts/          # JUST Sans
+│   ├── fonts/              # JUST Sans
 │   └── images/
 │       ├── restaurants/
 │       └── menu/
