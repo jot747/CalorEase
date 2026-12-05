@@ -9,7 +9,7 @@
 
         @font-face {
             font-family: 'JustSans';
-            src: url('justsans.woff2') format('truetype');
+            src: url('assets/fonts/justsans.woff2') format('woff2');
         }
 
         a {
@@ -551,14 +551,11 @@
             totalCalories += item.calories;
             calories+=item.calories;
             totalPrice += item.price;
-            console.log(calories);
     
             // Update cart UI
             updateCart();
             updateProgressBar();
         }
-
-        console.log(calories);
 
         const menuItems = {
             sandwiches: [
@@ -814,7 +811,7 @@
                     <div class="top">
                         <h2 class="card-title">${item.name}</h2>
                     </div>
-                    <img src="${item.image}" alt="${item.name} Image" class="card-img">
+                    <img src="assets/images/menu/${item.image}" alt="${item.name} Image" class="card-img">
                     <div class="info">
                         <div class="nutritional-info">
                             <p>Calories: ${item.calories}<br><br></p>
@@ -958,6 +955,15 @@
                 
             }
         });
+        // Checkout: hand the cart to checkout.html
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) return;
+            try {
+                localStorage.setItem('calorease-cart', JSON.stringify(cart));
+            } catch (e) { /* storage unavailable; checkout shows sample cart */ }
+            window.location.href = 'checkout.html';
+        });
+
         // Optionally trigger the preferences popup (you can call this as needed)
         // createPreferencesPopup();
     </script>
